@@ -17,8 +17,11 @@
     "parcoolskill.skill.JumpSkillMixin$ChargeJumpMixin",
     "parcoolskill.skill.LeapSkillMixin$CatLeapMixin",
     "parcoolskill.skill.SlideSkillMixin$SlideMixin",
+    "tacz.RapidUseMixin$BurstMixin$BurstDataMixin",
+    "tacz.RapidUseMixin$BurstMixin$LivingEntityShootMixin",
+    "tacz.RapidUseMixin$BurstMixin$ModernKineticGunScriptAPIMixin",
     "tacz.RapidUseMixin$GunDataMixin",
-    "tacz.RapidUseMixin$ModernKineticGunScriptAPIMixin"
+    "tacz.RapidUseMixin$ReloadMixin$ModernKineticGunScriptAPIMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -39,7 +42,9 @@
     "parcoolskill.skill.FlickFlackMixin$ItemInHandRendererMixin",
     "parcoolskill.skill.FlickFlackMixin$PlayerMixin",
     "parcoolskill.skill.SlideSkillMixin$MinecraftMixin",
-    "tacz.RapidUseMixin$ObjectAnimationRunnerMixin"
+    "tacz.RapidUseMixin$BurstMixin$GunAnimationStateContextMixin",
+    "tacz.RapidUseMixin$BurstMixin$LocalPlayerShootMixin",
+    "tacz.RapidUseMixin$ReloadMixin$ObjectAnimationRunnerMixin"
   ],
   "mixinextras": {
     "minVersion": "0.5.0"
