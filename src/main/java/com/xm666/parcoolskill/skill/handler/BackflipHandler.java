@@ -110,6 +110,13 @@ public class BackflipHandler {
         }
 
         var isLocalPlayer = player.isLocalPlayer();
+        if (isLocalPlayer) {
+            var movement = player.getDeltaMovement();
+            var movementVector = new Vector2d(movement.x, movement.z);
+            var movementDirection = movementVector.normalize().mul(0.75);
+            player.setDeltaMovement(movementDirection.x, movement.y * 1.125, movementDirection.y);
+        }
+
         var isClientSide = player.level().isClientSide();
         if (isLocalPlayer || !isClientSide) {
             var backflipSkillDuration = Config.BACKFLIP_SKILL_DURATION.get();
@@ -118,21 +125,14 @@ public class BackflipHandler {
             flippingSkill.parcoolskill$setCooldown(backflipCooldownDuration);
         }
 
-        if (isLocalPlayer) {
-            var backflipStaminaConsumption = Config.BACKFLIP_STAMINA_CONSUMPTION.get();
-            StaminaHandler.consume(player, backflipStaminaConsumption);
-
-            var movement = player.getDeltaMovement();
-            var movementVector = new Vector2d(movement.x, movement.z);
-            var movementDirection = movementVector.normalize().mul(0.75);
-            player.setDeltaMovement(movementDirection.x, movement.y * 1.125, movementDirection.y);
-        }
-
         if (isClientSide) {
             if (!ParCoolConfig.Client.Booleans.EnableActionSounds.get()) return;
 
             player.playSound(SoundEvents.CHARGE_JUMP.get(), 1.0F, 1.0F);
         } else {
+            var backflipStaminaConsumption = Config.BACKFLIP_STAMINA_CONSUMPTION.get();
+            StaminaHandler.consume(player, backflipStaminaConsumption);
+
             var backflipBulletTimeScale = Config.BACKFLIP_BULLET_TIME_SCALE.get().floatValue();
             var backflipBulletTimeDuration = Config.BACKFLIP_BULLET_TIME_DURATION.get();
             TimeScaleHandler.applyScale(player, backflipBulletTimeScale, backflipBulletTimeDuration, 40);
