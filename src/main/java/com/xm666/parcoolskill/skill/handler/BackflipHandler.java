@@ -141,6 +141,12 @@ public class BackflipHandler {
         }
     }
 
+    public static boolean hasSkillTime(Player player) {
+        var parkourability = Parkourability.get(player);
+        var flippingSkill = (FlippingSkill) parkourability.get(Flipping.class);
+        return flippingSkill.parcoolskill$getSkillTime() > 0;
+    }
+
     private static boolean isCharged(ItemStack stack, LivingEntity shooter) {
         var power = getPower(stack, shooter);
         return power.isPresent() && power.get() >= 1.0F;
