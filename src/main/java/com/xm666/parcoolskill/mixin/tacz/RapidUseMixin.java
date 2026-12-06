@@ -9,14 +9,14 @@ import com.xm666.parcoolskill.skill.handler.BackflipHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 public class RapidUseMixin {
-    @Mixin(GunData.class)
+    @Mixin(value = GunData.class, remap = false)
     private static class GunDataMixin {
         @ModifyReturnValue(method = "getShootInterval", at = @At("RETURN"))
         private long modifyShootInterval(long original, LivingEntity shooter, FireMode fireMode) {
@@ -27,7 +27,7 @@ public class RapidUseMixin {
         }
     }
 
-    @Mixin(ModernKineticGunScriptAPI.class)
+    @Mixin(value = ModernKineticGunScriptAPI.class, remap = false)
     private static class ModernKineticGunScriptAPIMixin {
         @Shadow
         private LivingEntity shooter;
@@ -42,7 +42,7 @@ public class RapidUseMixin {
     }
 
     @OnlyIn(Dist.CLIENT)
-    @Mixin(ObjectAnimationRunner.class)
+    @Mixin(value = ObjectAnimationRunner.class, remap = false)
     private static class ObjectAnimationRunnerMixin {
         @ModifyReturnValue(method = "elapsedSinceLastUpdate", at = @At(value = "RETURN", ordinal = 1))
         private long modifyAlphaProgress(long alphaProgress) {
