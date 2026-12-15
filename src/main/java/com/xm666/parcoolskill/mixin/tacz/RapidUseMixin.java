@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import java.util.function.Function;
 
 public class RapidUseMixin {
-    @Mixin(GunData.class)
+    @Mixin(value = GunData.class, remap = false)
     private static class GunDataMixin {
         @ModifyReturnValue(method = "getShootInterval", at = @At("RETURN"))
         private long modifyShootInterval(long original, LivingEntity shooter, FireMode fireMode) {
@@ -41,7 +41,7 @@ public class RapidUseMixin {
     }
 
     private static class BurstMixin {
-        @Mixin(BurstData.class)
+        @Mixin(value = BurstData.class, remap = false)
         private static class BurstDataMixin {
             @ModifyReturnValue(method = "getMinInterval", at = @At("RETURN"))
             private double modifyMinInterval(double original) {
@@ -53,7 +53,7 @@ public class RapidUseMixin {
         }
 
         @OnlyIn(Dist.CLIENT)
-        @Mixin(LocalPlayerShoot.class)
+        @Mixin(value = LocalPlayerShoot.class, remap = false)
         private static class LocalPlayerShootMixin {
             @Shadow
             @Final
@@ -68,7 +68,7 @@ public class RapidUseMixin {
             }
         }
 
-        @Mixin(LivingEntityShoot.class)
+        @Mixin(value = LivingEntityShoot.class, remap = false)
         private static class LivingEntityShootMixin {
             @Shadow
             @Final
@@ -86,7 +86,7 @@ public class RapidUseMixin {
         }
 
         @OnlyIn(Dist.CLIENT)
-        @Mixin(GunAnimationStateContext.class)
+        @Mixin(value = GunAnimationStateContext.class, remap = false)
         private static class GunAnimationStateContextMixin {
             @ModifyExpressionValue(method = "lambda$getShootInterval$2", at = @At(value = "INVOKE", target = "Lcom/tacz/guns/resource/pojo/data/gun/BurstData;getMinInterval()D"))
             private double modifyMinInterval(double original, @Local(name = "livingEntity") LivingEntity livingEntity) {
@@ -97,7 +97,7 @@ public class RapidUseMixin {
             }
         }
 
-        @Mixin(ModernKineticGunScriptAPI.class)
+        @Mixin(value = ModernKineticGunScriptAPI.class, remap = false)
         private static class ModernKineticGunScriptAPIMixin {
             @Shadow
             private LivingEntity shooter;
@@ -114,7 +114,7 @@ public class RapidUseMixin {
 
     private static class ReloadMixin {
         @OnlyIn(Dist.CLIENT)
-        @Mixin(ObjectAnimationRunner.class)
+        @Mixin(value = ObjectAnimationRunner.class, remap = false)
         private static class ObjectAnimationRunnerMixin {
             @ModifyReturnValue(method = "elapsedSinceLastUpdate", at = @At(value = "RETURN", ordinal = 1))
             private long modifyAlphaProgress(long alphaProgress) {
@@ -127,7 +127,7 @@ public class RapidUseMixin {
             }
         }
 
-        @Mixin(ModernKineticGunScriptAPI.class)
+        @Mixin(value = ModernKineticGunScriptAPI.class, remap = false)
         private static class ModernKineticGunScriptAPIMixin {
             @Shadow
             private LivingEntity shooter;

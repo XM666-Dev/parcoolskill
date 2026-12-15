@@ -10,8 +10,8 @@ import com.xm666.parcoolskill.event.PlayerAttackEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.CriticalHitEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -28,11 +28,17 @@ public class GunMeleeMixin {
 
             var critEvent = new CriticalHitEvent(player, target, 1.0F, false);
             var playerAttackEvent = new PlayerAttackEvent.Pre(critEvent);
-            NeoForge.EVENT_BUS.post(playerAttackEvent);
+            MinecraftForge.EVENT_BUS.post(playerAttackEvent);
+            if (!playerAttackEvent.isCriticalHit()) return;
 
-            critEvent.setDamageMultiplier(playerAttackEvent.getDamageMultiplier());
-            critEvent.setCriticalHit(playerAttackEvent.isCriticalHit());
-            critEvent.setDisableSweep(playerAttackEvent.disableSweep());
+            critEvent.setDamageModifier(playerAttackEvent.getDamageMultiplier());
+            try {
+                var field = CriticalHitEvent.class.getDeclaredField("vanillaCritical");
+                field.setAccessible(true);
+                field.set(critEvent, true);
+            } catch (NoSuchFieldException | IllegalAccessException e) {
+                throw new RuntimeException(e);
+            }
             critEventRef.set(critEvent);
         }
 
@@ -41,9 +47,12 @@ public class GunMeleeMixin {
             if (!(user instanceof Player player)) return original.call(instance, source, amount);
 
             var critEvent = critEventRef.get();
-            var flag = original.call(instance, source, amount * critEvent.getDamageMultiplier());
+            if (critEvent == null) {
+                critEvent = new CriticalHitEvent(player, instance, 1.0F, false);
+            }
+            var flag = original.call(instance, source, amount * critEvent.getDamageModifier());
             var playerAttackEvent = new PlayerAttackEvent.Post(critEvent, source);
-            NeoForge.EVENT_BUS.post(playerAttackEvent);
+            MinecraftForge.EVENT_BUS.post(playerAttackEvent);
             return flag;
         }
     }
