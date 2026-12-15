@@ -17,6 +17,7 @@
     "parcoolskill.skill.JumpSkillMixin$ChargeJumpMixin",
     "parcoolskill.skill.LeapSkillMixin$CatLeapMixin",
     "parcoolskill.skill.SlideSkillMixin$SlideMixin",
+    "tacz.GunMeleeMixin$ModernKineticGunItemMixin",
     "tacz.RapidUseMixin$BurstMixin$BurstDataMixin",
     "tacz.RapidUseMixin$BurstMixin$LivingEntityShootMixin",
     "tacz.RapidUseMixin$BurstMixin$ModernKineticGunScriptAPIMixin",

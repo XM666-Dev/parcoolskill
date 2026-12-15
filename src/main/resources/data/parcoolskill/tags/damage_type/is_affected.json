@@ -1,6 +1,7 @@
 {
   "values": [
     "#parcoolskill:is_physical",
-    "#parcoolskill:is_magic"
+    "#parcoolskill:is_magic",
+    "#tacz:bullets"
   ]
 }

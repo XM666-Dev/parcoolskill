@@ -7,6 +7,7 @@ import com.alrex.parcool.common.action.impl.Flipping;
 import com.xm666.parcoolskill.Config;
 import com.xm666.parcoolskill.ParCoolSkill;
 import com.xm666.parcoolskill.compat.EpicFightHandler;
+import com.xm666.parcoolskill.compat.TaCZHandler;
 import com.xm666.parcoolskill.effect.Effects;
 import com.xm666.parcoolskill.event.PlayerAttackEvent;
 import com.xm666.parcoolskill.handler.SkillHandler;
@@ -46,7 +47,8 @@ public class BashHandler {
                 || parkourability.get(Flipping.class).isDoing()
                 || !isAttackReady(player)
                 || !event.isVanillaCritical()
-                && !EpicFightHandler.isEpicFightAttack(event.getSource())) return;
+                && !EpicFightHandler.isEpicFightAttack(event.getSource())
+                && !TaCZHandler.isGunInMainHand(player)) return;
 
         var bashStaminaConsumption = Config.BASH_STAMINA_CONSUMPTION.get();
         StaminaHandler.consume(player, bashStaminaConsumption);
