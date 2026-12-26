@@ -1,8 +1,8 @@
 package com.xm666.parcoolskill.compat;
 
 import com.xm666.parcoolskill.skill.handler.DodgeSkillHandler;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import noppes.npcs.api.event.NpcEvent;
 import noppes.npcs.api.wrapper.WrapperNpcAPI;
 

@@ -1,15 +1,15 @@
 package com.xm666.parcoolskill;
 
 import com.mojang.logging.LogUtils;
+import com.xm666.parcoolskill.compat.CustomNpcsHandler;
 import com.xm666.parcoolskill.effect.Effects;
 import com.xm666.parcoolskill.network.PayloadHandler;
 import com.xm666.parcoolskill.particle.ParticleTypes;
-import com.xm666.parcoolskill.compat.CustomNpcsHandler;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.neoforged.fml.ModList;
 import org.slf4j.Logger;
 
 @Mod(ParCoolSkill.MODID)
