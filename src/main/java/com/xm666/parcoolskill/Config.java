@@ -139,7 +139,7 @@ public class Config {
             .defineInRange("cleave_bullet_time_duration", 20, 0, Integer.MAX_VALUE);
 
     public static final ForgeConfigSpec.DoubleValue FLICK_FLACK_SPEED_MULTIPLIER_ADDITION = BUILDER
-            .defineInRange("flick_flack_speed_multiplier_addition", 0.5, 0.0, Double.POSITIVE_INFINITY);
+            .defineInRange("flick_flack_speed_multiplier_addition", 1.0, 0.0, Double.POSITIVE_INFINITY);
 
     public static final ForgeConfigSpec.IntValue FLICK_FLACK_NEUTRALIZED_DURATION = BUILDER
             .defineInRange("flick_flack_neutralized_duration", 120, 0, Integer.MAX_VALUE);

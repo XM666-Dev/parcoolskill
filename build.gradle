@@ -162,6 +162,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:epic-fight-mod-405076:8049910")
     implementation fg.deobf("curse.maven:tacz-lesraisins-tactical-equipements-1273094:9522293")
     implementation fg.deobf("curse.maven:timeless-and-classics-zero-1028108:9623132")
+    implementation fg.deobf("curse.maven:customnpcs-unofficial-1052708:8414335")
 }
 
 mixin {

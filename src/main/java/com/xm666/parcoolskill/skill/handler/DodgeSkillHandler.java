@@ -15,6 +15,7 @@ import com.xm666.parcoolskill.particle.SkillParticleHandler;
 import com.xm666.parcoolskill.skill.DodgeSkill;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -53,19 +54,7 @@ public class DodgeSkillHandler {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onLivingIncomingDamage(LivingAttackEvent event) {
-        if (!Config.SNEAKY_STRIKE_ENABLED.get() || !(event.getEntity() instanceof Player player) || event.getSource().is(DamageTypeTags.BYPASSES_ARMOR))
-            return;
-
-        var parkourability = SkillHandler.getParkourability(player);
-        if (!parkourability.getServerLimitation().get(ParCoolConfig.Server.Booleans.DodgeProvideInvulnerableFrame))
-            return;
-
-        var dodge = parkourability.get(Dodge.class);
-        if (!dodge.isDoing() || dodge.getDoingTick() > 10) return;
-
-        var sneakyStrikeReadyDuration = Config.SNEAKY_STRIKE_READY_DURATION.get();
-        var dodgeSkill = (DodgeSkill) dodge;
-        dodgeSkill.parcoolskill$setAttackReadyTime(sneakyStrikeReadyDuration);
+        prepareAttack(event.getEntity(), event.getSource());
     }
 
     @SubscribeEvent
@@ -93,6 +82,22 @@ public class DodgeSkillHandler {
 
         event.setDisableCrit(true);
         SkillParticleHandler.emit(SkillParticlePayload.Type.SILENT_HIT, target);
+    }
+
+    public static void prepareAttack(Entity entity, DamageSource source) {
+        if (!Config.SNEAKY_STRIKE_ENABLED.get() || !(entity instanceof Player player) || source != null && source.is(DamageTypeTags.BYPASSES_ARMOR))
+            return;
+
+        var parkourability = SkillHandler.getParkourability(player);
+        if (!parkourability.getServerLimitation().get(ParCoolConfig.Server.Booleans.DodgeProvideInvulnerableFrame))
+            return;
+
+        var dodge = parkourability.get(Dodge.class);
+        if (!dodge.isDoing() || dodge.getDoingTick() > 10) return;
+
+        var sneakyStrikeReadyDuration = Config.SNEAKY_STRIKE_READY_DURATION.get();
+        var dodgeSkill = (DodgeSkill) dodge;
+        dodgeSkill.parcoolskill$setAttackReadyTime(sneakyStrikeReadyDuration);
     }
 
     private static boolean isAttackReady(Player player) {
