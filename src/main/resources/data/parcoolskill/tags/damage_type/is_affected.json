@@ -2,6 +2,9 @@
   "values": [
     "#neoforge:is_physical",
     "#neoforge:is_magic",
-    "#tacz:bullets"
+    {
+      "id": "#tacz:bullets",
+      "required": false
+    }
   ]
 }
